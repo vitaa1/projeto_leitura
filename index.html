@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>📚 Maratona da Leitura</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header class="app-header">
+  <h1>📚 Maratona da Leitura</h1>
+  <p>Acompanhe a evolução dos seus alunos semana a semana!</p>
+</header>
+
+<div class="main-container">
+
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="cadastro">📝 Cadastro</button>
+    <button class="tab-btn" data-tab="leitura">⏱️ Leitura</button>
+    <button class="tab-btn" data-tab="historico">📊 Histórico</button>
+  </div>
+
+  <!-- TAB: Cadastro -->
+  <div id="tab-cadastro">
+    <div class="card">
+      <h2><span class="emoji">👦</span> Cadastrar Aluno</h2>
+      <div>
+        <label for="nome-aluno">Nome do aluno</label>
+        <input type="text" id="nome-aluno" placeholder="Ex: Maria Silva" />
+      </div>
+      <div class="form-row">
+        <div>
+          <label for="turma-aluno">Turma</label>
+          <input type="text" id="turma-aluno" placeholder="Ex: Turma A" />
+        </div>
+        <div>
+          <label for="ano-aluno">Ano/Período</label>
+          <select id="ano-aluno">
+            <option value="">Selecione...</option>
+            <option value="1">1º ano</option>
+            <option value="2">2º ano</option>
+            <option value="3">3º ano</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn btn-primary" id="btn-cadastrar">✏️ Cadastrar Aluno</button>
+    </div>
+
+    <div class="card">
+      <h2><span class="emoji">👨‍👩‍👧‍👦</span> Alunos Cadastrados</h2>
+      <div id="lista-alunos" class="no-data">Nenhum aluno cadastrado ainda.</div>
+    </div>
+  </div>
+
+  <!-- TAB: Leitura -->
+  <div id="tab-leitura" class="section-hidden">
+    <div class="card">
+      <h2><span class="emoji">🎯</span> Selecionar Aluno</h2>
+      <div id="student-selector" class="student-selector">
+        <span class="no-data" style="width:100%">Cadastre um aluno primeiro.</span>
+      </div>
+    </div>
+
+    <div id="section-leitura" class="section-hidden">
+      <div class="card">
+        <h2><span class="emoji">📖</span> Texto de Leitura</h2>
+        <div>
+          <label for="texto-select">Selecione o texto:</label>
+          <select id="texto-select">
+            <option value="banco">🔤 Banco de Palavras (fase inicial)</option>
+            <option value="1">📗 1º ano — O Macaco e a Mala</option>
+            <option value="2">📘 2º ano — Raissa, Sofia e o Sapo Sapeca</option>
+            <option value="3">📙 3º ano — O Baile no Quintal</option>
+          </select>
+        </div>
+        <div id="texto-conteudo" class="reading-text-box"></div>
+      </div>
+
+      <div class="card">
+        <h2><span class="emoji">⏱️</span> Cronômetro — 1 Minuto</h2>
+        <div class="timer-display">
+          <div class="timer-circle" id="timer-circle">
+            <span class="timer-number" id="timer-number">60</span>
+          </div>
+          <p class="timer-label">segundos restantes</p>
+          <button class="btn btn-success" id="btn-iniciar" style="max-width:280px;margin:0 auto;">▶️ Iniciar Leitura</button>
+          <p class="timer-message" id="timer-message"></p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2><span class="emoji">✍️</span> Registrar Resultado</h2>
+        <div class="form-row">
+          <div>
+            <label for="semana">Semana</label>
+            <input type="number" id="semana" min="1" max="52" placeholder="Ex: 1" />
+          </div>
+          <div>
+            <label for="palavras">Palavras lidas corretamente</label>
+            <input type="number" id="palavras" min="0" placeholder="Ex: 35" />
+          </div>
+        </div>
+        <div>
+          <label for="observacoes">Observações do professor</label>
+          <textarea id="observacoes" placeholder="Ex: Leu com fluência, precisa melhorar a entonação..."></textarea>
+        </div>
+        <button class="btn btn-warning" id="btn-salvar">💾 Salvar Resultado</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB: Historico -->
+  <div id="tab-historico" class="section-hidden">
+    <div class="card">
+      <h2><span class="emoji">🎯</span> Selecionar Aluno</h2>
+      <div id="student-selector-hist" class="student-selector">
+        <span class="no-data" style="width:100%">Cadastre um aluno primeiro.</span>
+      </div>
+    </div>
+
+    <div id="section-historico" class="section-hidden">
+      <div class="card">
+        <h2><span class="emoji">📋</span> Histórico de Leituras</h2>
+        <div class="table-wrap">
+          <table id="tabela-historico">
+            <thead>
+              <tr>
+                <th>Semana</th>
+                <th>Texto Lido</th>
+                <th>Palavras/min</th>
+                <th>Observações</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="tbody-historico"></tbody>
+          </table>
+        </div>
+        <div id="no-hist" class="no-data">Nenhum registro encontrado.</div>
+        <div id="export-area" style="margin-top:14px;display:none;">
+          <button class="btn btn-export" id="btn-exportar" style="width:auto;padding:12px 24px;">📥 Exportar CSV</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2><span class="emoji">📈</span> Gráfico de Evolução</h2>
+        <div class="chart-container">
+          <canvas id="chart-canvas" width="700" height="350"></canvas>
+        </div>
+        <div id="no-chart" class="no-data">Registre pelo menos duas semanas para ver o gráfico.</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
